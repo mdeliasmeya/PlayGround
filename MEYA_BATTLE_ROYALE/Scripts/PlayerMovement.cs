@@ -43,7 +43,7 @@ namespace MeyaBattleRoyale
             if (controller.isGrounded && verticalVelocity.y < 0f)
                 verticalVelocity.y = -2f;
 
-            bool jump = MobileInput.JumpPressed || Input.GetButtonDown("Jump");
+            bool jump = MobileInput.ConsumeJump() || Input.GetButtonDown("Jump");
             if (controller.isGrounded && jump)
                 verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
