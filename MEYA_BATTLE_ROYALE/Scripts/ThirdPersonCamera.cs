@@ -14,25 +14,20 @@ namespace MeyaBattleRoyale
         private float yaw;
         private float pitch = 12f;
 
-        public void SetTarget(Transform newTarget)
-        {
-            target = newTarget;
-        }
+        public void SetTarget(Transform newTarget) => target = newTarget;
 
         private void LateUpdate()
         {
             if (target == null) return;
 
-            yaw += Input.GetAxis("Mouse X") * lookSensitivity;
-            pitch -= Input.GetAxis("Mouse Y") * lookSensitivity;
+            Vector2 touchLook = MobileInput.Look;
+            yaw += Input.GetAxis("Mouse X") * lookSensitivity + touchLook.x;
+            pitch -= Input.GetAxis("Mouse Y") * lookSensitivity + touchLook.y;
             pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
 
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 desiredPosition = target.position + rotation * offset;
-            transform.position = Vector3.Lerp(
-                transform.position, desiredPosition,
-                followSmoothness * Time.deltaTime);
-
+            transform.position = Vector3.Lerp(transform.position, desiredPosition, followSmoothness * Time.deltaTime);
             transform.rotation = rotation;
         }
     }
