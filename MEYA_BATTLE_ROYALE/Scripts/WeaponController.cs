@@ -28,18 +28,16 @@ namespace MeyaBattleRoyale
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.R))
+            if (Input.GetKeyDown(KeyCode.R) || MobileInput.ReloadPressed)
                 StartCoroutine(Reload());
 
-            if (Input.GetButton("Fire1"))
+            if (Input.GetButton("Fire1") || MobileInput.FireHeld)
                 TryFire();
         }
 
         private void TryFire()
         {
-            if (reloading || ammo <= 0 || Time.time < nextShotTime || aimCamera == null)
-                return;
-
+            if (reloading || ammo <= 0 || Time.time < nextShotTime || aimCamera == null) return;
             nextShotTime = Time.time + 1f / Mathf.Max(0.1f, shotsPerSecond);
             ammo--;
 
@@ -55,7 +53,6 @@ namespace MeyaBattleRoyale
         private System.Collections.IEnumerator Reload()
         {
             if (reloading || ammo == magazineSize) yield break;
-
             reloading = true;
             yield return new WaitForSeconds(reloadSeconds);
             ammo = magazineSize;
