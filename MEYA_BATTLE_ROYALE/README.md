@@ -1,23 +1,33 @@
 # MEYA BATTLE ROYALE
 
-A Unity C# starter scaffold for a third-person battle-royale prototype.
+Unity C# prototype scaffold for a third-person battle-royale game.
 
-## Current scope
-- Basic third-person character movement and jump.
-- Simple follow camera.
-- Player health and damage handling.
-- Basic hitscan weapon prototype with ammo and reload.
-- Starter scripts only; no finished game assets or APK.
+## Included prototype scripts
+- PlayerMovement: third-person movement, sprint and jump.
+- ThirdPersonCamera: follow camera with mouse and touch-look input.
+- PlayerHealth: health, damage and healing.
+- WeaponController: local hitscan firing, magazine and reload.
+- MobileInput: shared touch input state.
+- MobileJoystick: UI joystick component.
+- MobileLookArea: touch-drag camera control.
+- MobileActionButton: fire, sprint, jump and reload UI actions.
+- SafeZoneController: local shrinking-zone prototype and outside-zone damage query.
+- SupplyPickup: simple health pickup.
 
 ## Unity setup
-1. Create a new Unity 3D project (Unity 2022.3 LTS or a compatible newer LTS).
-2. Copy the contents of the `Scripts` folder into your project's `Assets/Scripts` folder.
-3. Add a CharacterController to the player object.
-4. Attach PlayerMovement and PlayerHealth to the player.
-5. Add a Camera to the scene and attach ThirdPersonCamera; assign the player as target.
-6. Attach WeaponController to the player and assign a camera transform as the aim origin.
+1. Create a Unity 2022.3 LTS 3D project.
+2. Copy this folder's Scripts directory into Assets/Scripts.
+3. Add a CharacterController to a player object. Add PlayerMovement and PlayerHealth.
+4. Add a Camera and ThirdPersonCamera; assign the player as target. Assign the camera to PlayerMovement and WeaponController.
+5. Create a Canvas with an EventSystem. Add a joystick background and handle; attach MobileJoystick to the background and assign both RectTransforms.
+6. Add a transparent UI panel on the right side for camera dragging; attach MobileLookArea.
+7. Add four UI buttons and attach MobileActionButton. Select Fire, Sprint, Jump and Reload in the Inspector.
+8. For the safe zone, create a flat cylinder/ring visual and assign it to SafeZoneController.zoneVisual. Add the component to an empty scene object.
+9. For a health pickup, create a trigger collider, attach SupplyPickup, and set its amount.
 
-## Important
-This is an initial local prototype scaffold. Photon Fusion 2 networking, matchmaking, server-authoritative hit validation, safe zone, inventory, map, art, audio, animations, anti-cheat and Android build are not included yet. Do not treat this as a completed online game.
+## Important limitations
+This repository is source code, not a complete Unity project. It does not contain scenes, character models, animation clips, terrain, final weapon assets, audio, UI prefabs, or an Android APK.
 
-The scripts have not been compiled in Unity in this environment. Unity Editor and the Fusion SDK are required for actual project validation and multiplayer implementation.
+The current movement and weapon scripts are local prototypes. They are not network-authoritative and must not be used as-is for a competitive online game. Safe-zone state and damage must be controlled by the server in multiplayer. Photon Fusion 2 matchmaking, player spawning, replicated movement, server-side hit validation, anti-cheat, and disconnect handling still need implementation and testing with the Fusion SDK.
+
+No Unity Editor compile, device test, multiplayer test, or APK build has been performed in this environment. GitHub Codespaces is a cloud code editor, not a Unity graphical build machine.
