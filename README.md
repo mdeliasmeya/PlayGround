@@ -1,18 +1,7 @@
-# PlayGround
+# MEYA Battle Royale — Unity / Photon Fusion foundation
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+A first playable third-person multiplayer prototype foundation lives in [`Unity/`](Unity/README.md). It contains reusable Unity C# scripts for Fusion Host-mode sessions, an authoritative movement/combat loop, health/death/respawn, basic touch controls, and a deterministic low-poly test island.
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+**Quick start:** create a Unity 2022.3 LTS 3D project, import Photon Fusion 2, configure your Photon App ID, copy `Unity/Assets/MEYABattleRoyale` into the project, create/register the network player prefab, and follow the two-independent-client test in [`Unity/README.md`](Unity/README.md).
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/mdeliasmeya/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/mdeliasmeya/PlayGround)
-
-- 🎮 [Open the project](https://go.ondev.store/mdeliasmeya/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/mdeliasmeya/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/mdeliasmeya/PlayGround).
-- 🛠️ [Check build runs](https://github.com/mdeliasmeya/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/mdeliasmeya/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/mdeliasmeya).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+This repository does not include Unity or a Photon App ID, so no successful online match or 50-player performance result is claimed. Host mode is server-authoritative gameplay on the host player's machine, not a dedicated trusted server. The README documents the setup, limits, and production gates. No fake multiplayer is presented as online play.
