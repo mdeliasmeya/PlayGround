@@ -14,8 +14,8 @@ namespace MeyaBattleRoyale
             {
                 case ActionType.Fire: MobileInput.FireHeld = true; break;
                 case ActionType.Sprint: MobileInput.SprintHeld = true; break;
-                case ActionType.Jump: MobileInput.JumpPressed = true; break;
-                case ActionType.Reload: MobileInput.ReloadPressed = true; break;
+                case ActionType.Jump: MobileInput.PressJump(); break;
+                case ActionType.Reload: MobileInput.PressReload(); break;
             }
         }
 
