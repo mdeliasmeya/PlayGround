@@ -28,7 +28,7 @@ namespace MeyaBattleRoyale
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.R) || MobileInput.ReloadPressed)
+            if (Input.GetKeyDown(KeyCode.R) || MobileInput.ConsumeReload())
                 StartCoroutine(Reload());
 
             if (Input.GetButton("Fire1") || MobileInput.FireHeld)
