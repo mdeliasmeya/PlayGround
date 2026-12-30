@@ -2,21 +2,32 @@ using UnityEngine;
 
 namespace MeyaBattleRoyale
 {
-    // Shared touch input state read by movement, camera and weapon scripts.
     public static class MobileInput
     {
         public static Vector2 Move;
         public static Vector2 Look;
         public static bool SprintHeld;
         public static bool FireHeld;
-        public static bool JumpPressed;
-        public static bool ReloadPressed;
+        private static bool jumpPressed;
+        private static bool reloadPressed;
 
-        public static void ClearFrameInput()
+        public static void PressJump() => jumpPressed = true;
+        public static void PressReload() => reloadPressed = true;
+
+        public static bool ConsumeJump()
         {
-            Look = Vector2.zero;
-            JumpPressed = false;
-            ReloadPressed = false;
+            bool value = jumpPressed;
+            jumpPressed = false;
+            return value;
         }
+
+        public static bool ConsumeReload()
+        {
+            bool value = reloadPressed;
+            reloadPressed = false;
+            return value;
+        }
+
+        public static void ClearLook() => Look = Vector2.zero;
     }
 }
