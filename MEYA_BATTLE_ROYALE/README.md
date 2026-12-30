@@ -13,6 +13,7 @@ Unity C# prototype scaffold for a third-person battle-royale game.
 - MobileActionButton: fire, sprint, jump and reload UI actions.
 - SafeZoneController: local shrinking-zone prototype and outside-zone damage query.
 - SupplyPickup: simple health pickup.
+- NetworkSessionLauncher: starter Photon Fusion 2 host/client room launcher (requires the Fusion 2 SDK).
 
 ## Unity setup
 1. Create a Unity 2022.3 LTS 3D project.
@@ -28,6 +29,6 @@ Unity C# prototype scaffold for a third-person battle-royale game.
 ## Important limitations
 This repository is source code, not a complete Unity project. It does not contain scenes, character models, animation clips, terrain, final weapon assets, audio, UI prefabs, or an Android APK.
 
-The current movement and weapon scripts are local prototypes. They are not network-authoritative and must not be used as-is for a competitive online game. Safe-zone state and damage must be controlled by the server in multiplayer. Photon Fusion 2 matchmaking, player spawning, replicated movement, server-side hit validation, anti-cheat, and disconnect handling still need implementation and testing with the Fusion SDK.
+The current movement and weapon scripts are local prototypes. They are not network-authoritative and must not be used as-is for a competitive online game. Safe-zone state and damage must be controlled by the server in multiplayer. The NetworkSessionLauncher is only a room-connection starter. Network player spawning, replicated movement, server-side hit validation, anti-cheat, reconnect handling, matchmaking UI and full 50-player testing still need implementation with the Fusion SDK.
 
 No Unity Editor compile, device test, multiplayer test, or APK build has been performed in this environment. GitHub Codespaces is a cloud code editor, not a Unity graphical build machine.
