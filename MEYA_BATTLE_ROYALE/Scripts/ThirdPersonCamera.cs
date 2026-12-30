@@ -29,6 +29,7 @@ namespace MeyaBattleRoyale
             Vector3 desiredPosition = target.position + rotation * offset;
             transform.position = Vector3.Lerp(transform.position, desiredPosition, followSmoothness * Time.deltaTime);
             transform.rotation = rotation;
+            MobileInput.ClearLook();
         }
     }
 }
