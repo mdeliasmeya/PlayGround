@@ -24,12 +24,11 @@ namespace MeyaBattleRoyale
 
         private void Update()
         {
-            float horizontal = Input.GetAxis("Horizontal");
-            float vertical = Input.GetAxis("Vertical");
+            Vector2 axis = MobileInput.Move;
+            if (axis.sqrMagnitude < 0.001f)
+                axis = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
 
-            Vector3 input = new Vector3(horizontal, 0f, vertical);
-            input = Vector3.ClampMagnitude(input, 1f);
-
+            Vector3 input = Vector3.ClampMagnitude(new Vector3(axis.x, 0f, axis.y), 1f);
             Vector3 forward = cameraTransform != null
                 ? Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized
                 : transform.forward;
@@ -38,15 +37,14 @@ namespace MeyaBattleRoyale
                 : transform.right;
 
             Vector3 move = forward * input.z + right * input.x;
-            bool sprinting = Input.GetKey(KeyCode.LeftShift);
-            float speed = sprinting ? sprintSpeed : moveSpeed;
-
-            controller.Move(move * speed * Time.deltaTime);
+            bool sprinting = MobileInput.SprintHeld || Input.GetKey(KeyCode.LeftShift);
+            controller.Move(move * (sprinting ? sprintSpeed : moveSpeed) * Time.deltaTime);
 
             if (controller.isGrounded && verticalVelocity.y < 0f)
                 verticalVelocity.y = -2f;
 
-            if (controller.isGrounded && Input.GetButtonDown("Jump"))
+            bool jump = MobileInput.JumpPressed || Input.GetButtonDown("Jump");
+            if (controller.isGrounded && jump)
                 verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
             verticalVelocity.y += gravity * Time.deltaTime;
@@ -55,8 +53,7 @@ namespace MeyaBattleRoyale
             if (move.sqrMagnitude > 0.01f)
             {
                 Quaternion targetRotation = Quaternion.LookRotation(move);
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation, targetRotation, 12f * Time.deltaTime);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 12f * Time.deltaTime);
             }
         }
     }
